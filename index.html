@@ -1,0 +1,601 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2link Sorgulama | Mektebim Koleji</title>
+<meta name="description" content="TC Kimlik numaranızı girerek sınav giriş belgenizi sorgulayın.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy2: #112240;
+    --blue: #1565C0;
+    --accent: #e53935;
+    --gold: #FFD600;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.10);
+    --text: #e8eaf6;
+    --muted: #90a4ae;
+    --success: #00e676;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    width: 100%;
+    background: linear-gradient(135deg, #0d1b2e 0%, #1a2a4a 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  .logo-badge {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, var(--accent), #b71c1c);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: #fff;
+    box-shadow: 0 4px 16px rgba(229,57,53,0.4);
+    flex-shrink: 0;
+  }
+
+  .header-text h1 {
+    font-size: clamp(15px, 2.5vw, 20px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+
+  .header-text p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .exam-badge {
+    margin-left: auto;
+    background: linear-gradient(135deg, var(--accent), #b71c1c);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    box-shadow: 0 2px 12px rgba(229,57,53,0.35);
+  }
+
+  /* ---- HERO / SEARCH ---- */
+  .hero {
+    width: 100%;
+    max-width: 720px;
+    padding: 52px 24px 32px;
+    text-align: center;
+  }
+
+  .hero-icon {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--blue), #0d47a1);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+    box-shadow: 0 8px 32px rgba(21,101,192,0.4);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)}
+  }
+
+  .hero h2 {
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+
+  /* ---- SEARCH BOX ---- */
+  .search-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-wrap .icon {
+    position: absolute;
+    left: 16px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    pointer-events: none;
+  }
+
+  #tcInput {
+    width: 100%;
+    padding: 16px 16px 16px 50px;
+    background: rgba(255,255,255,0.06);
+    border: 2px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 22px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 3px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  #tcInput::placeholder { color: rgba(255,255,255,0.25); letter-spacing: 2px; font-size: 16px; }
+  #tcInput:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(21,101,192,0.2);
+    background: rgba(255,255,255,0.09);
+  }
+
+  #tcInput.error { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(229,57,53,0.2); }
+
+  .btn-search {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--blue), #0d47a1);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(21,101,192,0.4);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  .btn-search:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(21,101,192,0.5); }
+  .btn-search:active { transform: translateY(0); }
+
+  .hint-text {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* ---- RESULT ---- */
+  .result-wrap {
+    width: 100%;
+    max-width: 720px;
+    padding: 0 24px 60px;
+  }
+
+  /* Not Found */
+  .not-found {
+    background: rgba(229,57,53,0.08);
+    border: 1px solid rgba(229,57,53,0.3);
+    border-radius: var(--radius);
+    padding: 32px;
+    text-align: center;
+  }
+
+  .not-found .nf-icon { font-size: 48px; margin-bottom: 12px; }
+  .not-found h3 { color: #ef9a9a; font-size: 18px; margin-bottom: 8px; }
+  .not-found p { color: var(--muted); font-size: 14px; }
+
+  /* Entry Card */
+  .entry-card {
+    background: linear-gradient(135deg, rgba(21,101,192,0.12) 0%, rgba(10,22,40,0.8) 100%);
+    border: 1px solid rgba(21,101,192,0.3);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    animation: slideUp 0.4s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, var(--blue), #0d47a1);
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .card-header-icon { font-size: 28px; }
+
+  .card-header-text h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .card-header-text .student-name {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  .success-dot {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(0,230,118,0.15);
+    border: 1px solid rgba(0,230,118,0.4);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px; font-weight: 700;
+    color: var(--success);
+    white-space: nowrap;
+  }
+
+  .success-dot::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 1.5s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%,100%{ box-shadow:0 0 0 0 rgba(0,230,118,0.4); }
+    50%{ box-shadow:0 0 0 6px rgba(0,230,118,0); }
+  }
+
+  .card-body { padding: 28px; }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  @media(max-width:480px) { .info-grid { grid-template-columns: 1fr; } }
+
+  .info-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: background 0.2s;
+  }
+  .info-item:hover { background: rgba(255,255,255,0.07); }
+
+  .info-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .info-value {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .info-item.highlight {
+    background: rgba(21,101,192,0.15);
+    border-color: rgba(21,101,192,0.4);
+    grid-column: 1 / -1;
+  }
+
+  .info-item.highlight .info-value {
+    font-size: 15px;
+    color: #90caf9;
+  }
+
+  .exam-time-box {
+    background: linear-gradient(135deg, rgba(229,57,53,0.12), rgba(183,28,28,0.08));
+    border: 1px solid rgba(229,57,53,0.35);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .exam-time-icon { font-size: 32px; }
+  .exam-time-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .exam-time-value { font-size: 24px; font-weight: 800; color: #ef9a9a; }
+
+  .btn-print {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(46,125,50,0.35);
+  }
+
+  .btn-print:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,125,50,0.45); }
+
+  .warning-box {
+    margin-top: 16px;
+    background: rgba(255,214,0,0.06);
+    border: 1px solid rgba(255,214,0,0.2);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #fff59d;
+    display: flex; gap: 8px; align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    margin-top: auto;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* ---- PRINT ---- */
+  @media print {
+    body { background:#fff; color:#000; }
+    header, .hero, .hint-text, .btn-search, .btn-print, .warning-box, footer, .input-group, #searchSection { display:none !important; }
+    .result-wrap { max-width:100%; padding:0; }
+    .entry-card {
+      background: #fff !important;
+      border: 2px solid #1565C0 !important;
+      box-shadow: none !important;
+      color: #000 !important;
+    }
+    .card-header { background: #1565C0 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .card-header-text .student-name { color:#fff !important; }
+    .card-header-text h3 { color:rgba(255,255,255,0.8) !important; }
+    .success-dot { color:#2e7d32 !important; border-color:#2e7d32 !important; }
+    .info-item { background: #f5f5f5 !important; border-color: #ccc !important; }
+    .info-value { color:#000 !important; }
+    .info-label { color:#555 !important; }
+    .info-item.highlight { background:#e3f2fd !important; border-color:#1565C0 !important; }
+    .info-item.highlight .info-value { color:#0d47a1 !important; }
+    .exam-time-box { background:#fce4ec !important; border-color:#e53935 !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    .exam-time-value { color:#b71c1c !important; }
+    .not-found { display:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">M</div>
+  <div class="header-text">
+    <h1>Mektebim Koleji — 2link Sınav Giriş Sorgulama</h1>
+    <p>Gebze Kampüsü • 2026 Değerlendirme Sınavı</p>
+  </div>
+  <div class="exam-badge">📅 17.05.2026</div>
+</header>
+
+<div class="hero" id="searchSection">
+  <div class="hero-icon">🔍</div>
+  <h2>Sınav Giriş Belgenizi Sorgulayın</h2>
+  <p>Öğrencinin TC Kimlik Numarasını girerek<br>sınav yeri ve oturma düzenini öğrenin.</p>
+
+  <div class="search-card">
+    <div class="input-group">
+      <label for="tcInput">TC Kimlik Numarası</label>
+      <div class="input-wrap">
+        <span class="icon">🪪</span>
+        <input type="tel" id="tcInput" maxlength="11" placeholder="00000000000"
+               autocomplete="off" inputmode="numeric">
+      </div>
+    </div>
+    <button class="btn-search" id="searchBtn" onclick="search()">
+      🔍 Sınav Bilgilerimi Göster
+    </button>
+    <p class="hint-text">TC Kimlik numaranız 11 haneli olmalıdır.</p>
+  </div>
+</div>
+
+<div class="result-wrap" id="resultArea"></div>
+
+<footer>
+  &copy; 2026 Mektebim Koleji Gebze Kampüsü &nbsp;|&nbsp; Tüm hakları saklıdır.
+</footer>
+
+<script>
+const OGRENCILER_2LINK = [
+  { tc: "72076152730", ad: "Ahmet Arda Sarıyildız", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "1", sira: "4", kat: "1", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "58327605668", ad: "Aysima AKÜZÜM", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "3", sira: "8", kat: "1", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "38374622870", ad: "Muhammed Emin Erdem", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "22", sira: "3", kat: "4", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "34780887240", ad: "Bilge Kaan Bilgili", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "31", sira: "6", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "52465789792", ad: "Buğlem VAYIS", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "31", sira: "7", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "40927681692", ad: "Çağan Çiftci", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "31", sira: "8", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "57919619298", ad: "Ecrin ayzen Ertaş", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "31", sira: "9", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "54034244534", ad: "Ecrin Nisa Aydemir", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "31", sira: "10", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "33602430012", ad: "Emir Ali Yılmaz", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "31", sira: "11", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "54346234360", ad: "Erva yavuz", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "31", sira: "12", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "45238537614", ad: "Etka Deniz", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "31", sira: "13", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "50167373844", ad: "gülsüm aksu", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "31", sira: "14", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "51925316158", ad: "Handan Yıldırım", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "1", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "38837286342", ad: "Hassan Tajo", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "2", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "25409678506", ad: "Hüseyin can", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "3", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "59101075806", ad: "Irmak Söğüt", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "4", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "56485163334", ad: "İREM SU KILIÇ", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "5", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "58939585204", ad: "MUHAMMED Kerem Angın", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "6", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "51127341880", ad: "Nilay Bahar", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "7", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "44032577888", ad: "Öykü Alara ARSLAN", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "8", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "56299673210", ad: "Öykü Mina Akın", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "9", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "56611662878", ad: "Özgü Nur Özbudak", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "10", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "51616325032", ad: "Rıfat Kaan Yurt", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "11", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "76117016616", ad: "Şerife ipek hız", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "12", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "55597192812", ad: "ZEHRA HAS", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "13", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "58024112070", ad: "Zeynep Nur Aktaş", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "14", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "30620025244", ad: "ELİF NEVRA SAİN", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "15", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "57736625304", ad: "ERK SABRİ GERENLİ", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "16", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "27512000670", ad: "ADA AYTAÇ", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "17", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+  { tc: "31627991716", ad: "MELEK NAZ KOYUNCU", yer: "GEBZE MEKTEBİM KOLEJİ", salon: "32", sira: "18", kat: "5", tarih: "17.05.2026", saat: "09:30" },
+];
+
+</script>
+<script>
+  const input = document.getElementById('tcInput');
+  const resultArea = document.getElementById('resultArea');
+
+  // Allow only digits
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/\D/g, '').slice(0, 11);
+    input.classList.remove('error');
+    if (input.value.length === 11) search();
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') search();
+  });
+
+  function search() {
+    const tc = input.value.trim();
+    resultArea.innerHTML = '';
+
+    if (tc.length !== 11) {
+      input.classList.add('error');
+      resultArea.innerHTML = `
+        <div class="not-found">
+          <div class="nf-icon">⚠️</div>
+          <h3>Geçersiz TC Kimlik Numarası</h3>
+          <p>Lütfen 11 haneli TC Kimlik numaranızı eksiksiz giriniz.</p>
+        </div>`;
+      return;
+    }
+
+    const found = OGRENCILER_2LINK.find(o => o.tc === tc);
+
+    if (!found) {
+      resultArea.innerHTML = `
+        <div class="not-found">
+          <div class="nf-icon">❌</div>
+          <h3>Kayıt Bulunamadı</h3>
+          <p>Girilen TC Kimlik numarasına ait kayıt sistemde bulunmamaktadır.<br>
+             Lütfen numarayı kontrol ediniz veya okul idaresiyle iletişime geçiniz.</p>
+        </div>`;
+      return;
+    }
+
+    const katText = found.kat === '1' ? '1. Kat (Zemin)' :
+                    found.kat === '2' ? '2. Kat' :
+                    found.kat === '3' ? '3. Kat' :
+                    found.kat === '4' ? '4. Kat' :
+                    found.kat === '5' ? '5. Kat' :
+                    found.kat + '. Kat';
+
+    resultArea.innerHTML = `
+      <div class="entry-card" id="printCard">
+        <div class="card-header">
+          <div class="card-header-icon">🎓</div>
+          <div class="card-header-text">
+            <h3>Sınav Giriş Belgesi</h3>
+            <div class="student-name">${found.ad}</div>
+          </div>
+          <div class="success-dot">Kayıt Bulundu</div>
+        </div>
+
+        <div class="card-body">
+          <div class="exam-time-box">
+            <div class="exam-time-icon">🕘</div>
+            <div>
+              <div class="exam-time-label">Sınav Tarihi &amp; Saati</div>
+              <div class="exam-time-value">${found.tarih} &nbsp;|&nbsp; ${found.saat}</div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">🏫 Salon</div>
+              <div class="info-value">Salon ${found.salon}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">🪑 Sıra No</div>
+              <div class="info-value">${found.sira}. Sıra</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">🏢 Kat</div>
+              <div class="info-value">${katText}</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">🪪 TC Kimlik No</div>
+              <div class="info-value" style="font-size:14px;letter-spacing:2px;">${found.tc}</div>
+            </div>
+            <div class="info-item highlight">
+              <div class="info-label">📍 Sınav Yeri</div>
+              <div class="info-value">${found.yer}</div>
+            </div>
+          </div>
+
+          <button class="btn-print" onclick="window.print()">🖨️ Yazdır / PDF Olarak Kaydet</button>
+
+          <div class="warning-box">
+            ⚠️ <span>Sınava girerken bu belgenin çıktısını veya fotoğrafını yanınızda bulundurunuz. Sınav saatinden en az <strong>15 dakika önce</strong> sınav yerinizde olunuz.</span>
+          </div>
+        </div>
+      </div>`;
+
+    resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>
+
+
